@@ -22,10 +22,16 @@ for(const u of urls){
     else{a.hash='';a.search='';const k=a.href;if(!outbound.has(k))outbound.set(k,new Set());outbound.get(k).add(u.replace(base,'/'))}
   }
 }
-const idCache={};
+const idCache={},deadTargets=new Set();
 for(const {from,to,frag} of anchors){
-  const key=to.endsWith('/')?to:to;
-  if(!(key in idCache)){const r=pages[key]||pages[key.replace(/index\.html$/,'')]||await get(key);idCache[key]=r.status===200?new Set([...r.body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])):null}
+  const key=to;
+  if(!(key in idCache)){
+    const known=pages[key]||pages[key.replace(/index\.html$/,'')];
+    const r=known||await get(key);
+    idCache[key]=r.status===200?new Set([...r.body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])):null;
+    // A sitemap page that failed is already reported above; an off-sitemap target is not, so report it here.
+    if(!idCache[key]&&!known&&!deadTargets.has(key)){deadTargets.add(key);fails.push(`${from} links to ${to}, which returned ${r.status||r.error}`)}
+  }
   if(idCache[key]&&!idCache[key].has(frag))fails.push(`${from} links to ${to}#${frag}, which has no such anchor`);
 }
 // Outbound: purchase and booking links must work. Social sites often block bots, so they only warn.
