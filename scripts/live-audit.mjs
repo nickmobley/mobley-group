@@ -8,8 +8,9 @@ const UA='Mozilla/5.0 (compatible; TMG-site-audit/1.0)';
 const get=async(u,method='GET')=>{const t0=Date.now();try{const r=await fetch(u,{method,redirect:'follow',headers:{'user-agent':UA},signal:AbortSignal.timeout(20000)});const body=method==='GET'?await r.text():'';return{status:r.status,final:r.url,ms:Date.now()-t0,body}}catch(e){return{status:0,error:String(e.cause?.code||e.message),ms:Date.now()-t0,body:''}}};
 const fails=[],warns=[],rows=[];
 const sm=await get(new URL('sitemap.xml',base).href);
-if(sm.status!==200){console.error('Sitemap unreachable: '+sm.status);process.exit(1)}
-const urls=[...sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+if(sm.status!==200)fails.push(`Sitemap unreachable: ${sm.status||sm.error}`);
+const urls=sm.status===200?[...sm.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].trim()).filter(Boolean):[];
+if(sm.status===200&&!urls.length)fails.push('Sitemap contains no page URLs');
 const pages={},outbound=new Map(),anchors=[];
 for(const u of urls){
   const r=await get(u);pages[u]=r;rows.push(`| ${u.replace(base,'/')} | ${r.status} | ${r.ms} ms |`);
@@ -36,8 +37,10 @@ for(const {from,to,frag} of anchors){
 }
 // Outbound: purchase and booking links must work. Social sites often block bots, so they only warn.
 const strict=/gumroad\.com|calendly\.com/i, skip=/threads\.com|instagram\.com|snapchat\.com|linkedin\.com/i;
+let attempted=0,skipped=0;
 for(const [u,from] of outbound){
-  if(skip.test(u))continue;
+  if(skip.test(u)){skipped++;continue}
+  attempted++;
   const r=await get(u);
   const where=[...from].slice(0,3).join(', ');
   if(r.status>=200&&r.status<400)continue;
@@ -45,7 +48,7 @@ for(const [u,from] of outbound){
   (strict.test(u)?fails:warns).push(`${u} returned ${r.status||r.error} (linked from ${where})`);
 }
 const stamp=new Date().toISOString();
-const md=[`# Live site audit, ${stamp}`,'',`Site: ${base}`,`Pages in sitemap: ${urls.length} · Outbound links checked: ${outbound.size}`,'',
+const md=[`# Live site audit, ${stamp}`,'',`Site: ${base}`,`Pages in sitemap: ${urls.length} · Outbound links discovered: ${outbound.size} · Attempted: ${attempted} · Skipped: ${skipped}`,'',
  `## Failures (${fails.length})`,...(fails.length?fails.map(f=>'- '+f):['- none']),'',`## Warnings (${warns.length})`,...(warns.length?warns.map(w=>'- '+w):['- none']),'',
  '## Pages','| Page | Status | Time |','|---|---|---|',...rows,'','Read-only: this audit changed nothing on the site.'].join('\n');
 writeFileSync('live-audit-report.md',md);
