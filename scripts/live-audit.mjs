@@ -16,10 +16,10 @@ for(const u of urls){
   const r=await get(u);pages[u]=r;rows.push(`| ${u.replace(base,'/')} | ${r.status} | ${r.ms} ms |`);
   if(r.status!==200){fails.push(`${u} returned ${r.status||r.error}`);continue}
   if(r.ms>3000)warns.push(`${u} took ${r.ms} ms`);
-  for(const m of r.body.matchAll(/\bhref="([^"]+)"/g)){
-    const h=m[1].replaceAll('&amp;','&');if(/^(mailto:|tel:|javascript:|data:)/i.test(h)||h.includes('${'))continue;
+  for(const m of r.body.matchAll(/\s+href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)){
+    const h=(m[1]??m[2]).replaceAll('&amp;','&');if(/^(mailto:|tel:|javascript:|data:)/i.test(h)||h.includes('${'))continue;
     let a;try{a=new URL(h,u)}catch{continue}
-    if(a.origin===new URL(base).origin){if(a.hash)anchors.push({from:u,to:a.origin+a.pathname,frag:decodeURIComponent(a.hash.slice(1))})}
+    if(a.origin===new URL(base).origin){if(a.hash){try{anchors.push({from:u,to:a.origin+a.pathname,frag:decodeURIComponent(a.hash.slice(1))})}catch{fails.push(`${u} links to ${a.href}, which has a malformed anchor escape`)}}}
     else{a.hash='';a.search='';const k=a.href;if(!outbound.has(k))outbound.set(k,new Set());outbound.get(k).add(u.replace(base,'/'))}
   }
 }
@@ -29,23 +29,25 @@ for(const {from,to,frag} of anchors){
   if(!(key in idCache)){
     const known=pages[key]||pages[key.replace(/index\.html$/,'')];
     const r=known||await get(key);
-    idCache[key]=r.status===200?new Set([...r.body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])):null;
+    idCache[key]=r.status===200?new Set([...r.body.matchAll(/\s+id\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map(m=>m[1]??m[2])):null;
     // A sitemap page that failed is already reported above; an off-sitemap target is not, so report it here.
     if(!idCache[key]&&!known&&!deadTargets.has(key)){deadTargets.add(key);fails.push(`${from} links to ${to}, which returned ${r.status||r.error}`)}
   }
   if(idCache[key]&&!idCache[key].has(frag))fails.push(`${from} links to ${to}#${frag}, which has no such anchor`);
 }
 // Outbound: purchase and booking links must work. Social sites often block bots, so they only warn.
-const strict=/gumroad\.com|calendly\.com/i, skip=/threads\.com|instagram\.com|snapchat\.com|linkedin\.com/i;
+const belongs=(url,domains)=>{const host=new URL(url).hostname.toLowerCase().replace(/\.$/,'');return domains.some(d=>host===d||host.endsWith('.'+d))};
+const strict=url=>belongs(url,['gumroad.com','calendly.com']);
+const skip=url=>belongs(url,['threads.com','instagram.com','snapchat.com','linkedin.com']);
 let attempted=0,skipped=0;
 for(const [u,from] of outbound){
-  if(skip.test(u)){skipped++;continue}
+  if(skip(u)){skipped++;continue}
   attempted++;
   const r=await get(u);
   const where=[...from].slice(0,3).join(', ');
   if(r.status>=200&&r.status<400)continue;
   if(r.status===429){warns.push(`${u} rate-limited the check (429)`);continue}
-  (strict.test(u)?fails:warns).push(`${u} returned ${r.status||r.error} (linked from ${where})`);
+  (strict(u)?fails:warns).push(`${u} returned ${r.status||r.error} (linked from ${where})`);
 }
 const stamp=new Date().toISOString();
 const md=[`# Live site audit, ${stamp}`,'',`Site: ${base}`,`Pages in sitemap: ${urls.length} · Outbound links discovered: ${outbound.size} · Attempted: ${attempted} · Skipped: ${skipped}`,'',
