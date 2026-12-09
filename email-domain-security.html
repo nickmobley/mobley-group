@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Email Security Assessment &amp; DMARC/SPF Services | The Mobley Group</title>
+<meta name="description" content="Business email security assessments and DMARC, SPF, and DKIM configuration services for small businesses in Las Vegas and Henderson — find out whether a stranger can send email pretending to be your business, and fix it in the right order.">
+<link rel="icon" type="image/png" href="assets/logo-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAFAF7;--ink:#0F172A;--ink-soft:#2A3242;--mut:#5C6572;--teal:#17585E;--rule:#DCDCD2;--panel:#FFFFFF}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.65 "Inter",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+h1{font:800 clamp(2rem,4.6vw,3.2rem)/1.08 "Archivo",sans-serif;letter-spacing:-.015em;margin:18px 0 14px}
+h2.sec{font:800 clamp(1.5rem,3vw,2.1rem)/1.15 "Archivo",sans-serif;margin:14px 0 12px;letter-spacing:-.01em}
+p.lede{font-size:1.13rem;color:var(--ink-soft);max-width:44em}
+section.block{margin-top:clamp(44px,6vw,68px)}
+.label-chip{display:inline-flex;align-items:center;gap:8px;font:800 11px "Archivo",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:6px 13px;background:#fff}
+.label-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.site-head{border-bottom:1px solid var(--rule);background:var(--paper)}
+.masthead{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:12px}
+.word{font:800 1.15rem "Archivo",sans-serif;color:var(--ink);text-decoration:none}
+.word small{display:block;font:600 .68rem "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+nav.main-nav a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.95rem;margin-left:20px}
+nav.main-nav a:hover{color:var(--teal)}
+.hero{padding:clamp(36px,5vw,60px) 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:22px 24px}
+.card h3{font:800 1.05rem "Archivo",sans-serif;margin:0 0 6px}
+.card p,.card li{color:var(--ink-soft);font-size:.98rem}
+.card ul{padding-left:20px;margin:8px 0}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:13px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:210px 1fr;gap:14px}
+.checks li:first-child{border-top:none}
+.checks b{font:700 .95rem "Archivo",sans-serif}
+.checks span{color:var(--ink-soft);font-size:.97rem}
+.price-panel{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--teal);border-radius:6px;padding:clamp(22px,3.5vw,34px)}
+.price-panel .amt{font:800 2rem "Archivo",sans-serif;color:var(--teal)}
+.price-panel .small{font-size:.85rem;color:var(--mut)}
+.cta-box{padding:clamp(26px,4vw,40px);border:1px solid var(--rule);border-radius:6px;background:var(--panel);margin:clamp(44px,6vw,68px) 0 70px}
+.btn{display:inline-block;background:var(--teal);color:#fff;font:700 .95rem "Inter",sans-serif;text-decoration:none;padding:12px 22px;border-radius:5px;border:none;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+.split ul{padding-left:21px}.split p,.split li{color:var(--ink-soft)}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--mut);font-size:.88rem}
+@media(max-width:820px){.grid,.split{grid-template-columns:1fr}.checks li{grid-template-columns:1fr;gap:2px}}
+.site-head{position:relative;z-index:70;background:var(--paper)}
+.main-nav{display:flex;align-items:center;gap:14px}
+nav.main-nav a{margin-left:0;font-size:13.5px}
+nav.main-nav a.cta{background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px}
+.mobile-menu{display:none;position:relative}
+.mobile-menu summary{list-style:none;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:700}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu summary:after{content:" ☰"}
+.mobile-menu[open] summary:after{content:" ✕"}
+.mobile-menu nav{position:absolute;top:calc(100% + 10px);right:0;background:#fff;min-width:min(290px,calc(100vw - 40px));display:grid;border:1px solid var(--rule);border-radius:10px;padding:10px;box-shadow:0 15px 35px #0002}
+.mobile-menu nav a{padding:11px;color:var(--ink);text-decoration:none;font-size:16px;border-radius:5px}
+.mobile-menu nav a:focus-visible,.mobile-menu nav a:hover{background:#E8EFED}
+.mobile-menu nav a:last-child{background:var(--ink);color:#fff;text-align:center}
+@media(max-width:1100px){.main-nav{display:none!important}.mobile-menu{display:block}}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+table.scope{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule)}
+table.scope th,table.scope td{padding:12px 14px;border-top:1px solid var(--rule);text-align:left;font-size:.95rem;vertical-align:top}
+table.scope thead th{border-top:none;background:#F1EFE7;font:700 .9rem "Archivo",sans-serif}
+table.scope td{color:var(--ink-soft)}
+table.scope td b{color:var(--ink)}
+.dns-facts{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--teal);border-radius:6px;padding:20px 24px;font-size:.97rem;color:var(--ink-soft)}
+.dns-facts code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#F1EFE7;padding:1px 5px;border-radius:4px;color:var(--ink)}
+a.inline{color:var(--teal);font-weight:600}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"CyberGuard — Email & Domain Security","serviceType":"Business email security assessment and DMARC/SPF configuration services","description":"Business email security assessments and DMARC, SPF, and DKIM configuration services for small businesses: a read of the public records that decide whether a stranger can send email pretending to be your business, plus staged configuration services to move DMARC from monitoring to enforcement.","provider":{"@type":"ProfessionalService","name":"The Mobley Group","url":"https://themobleygroup.com/"},"url":"https://themobleygroup.com/email-domain-security.html","areaServed":"Las Vegas, Henderson, and North Las Vegas, Nevada"}</script>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://themobleygroup.com/assets/og-image.png">
+<meta name="twitter:title" content="Business Email Security Assessment &amp; DMARC/SPF Services | The Mobley Group">
+<meta name="twitter:description" content="Business email security assessments and DMARC, SPF, and DKIM configuration services for small businesses in Las Vegas and Henderson — find out whether a stranger can send email pretending to be your business, and fix it in the right order.">
+<link rel="canonical" href="https://themobleygroup.com/email-domain-security.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Email Security Assessment &amp; DMARC/SPF Services | The Mobley Group">
+<meta property="og:description" content="Business email security assessments and DMARC, SPF, and DKIM configuration services for small businesses in Las Vegas and Henderson — find out whether a stranger can send email pretending to be your business, and fix it in the right order.">
+<meta property="og:url" content="https://themobleygroup.com/email-domain-security.html">
+<meta property="og:image" content="https://themobleygroup.com/assets/og-image.png">
+<!-- analytics: owner decision pending — GA4 gtag.js snippet goes here once the property exists and the measurement ID is issued (see tracking-and-verification-checklist.md). No tracking ID exists yet; nothing is faked. -->
+<!-- search verification: Google Search Console and Bing Webmaster meta tags go here at publish time (see tracking-and-verification-checklist.md). -->
+</head>
+<body>
+<header class="site-head"><div class="wrap masthead">
+  <a class="word" href="index.html">The Mobley Group<small>Systems · Automation · Web</small></a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="services.html">Solutions</a><a href="index.html#how-it-works">How It Works</a><a href="showroom.html">Showroom</a><a href="about.html">About</a><a href="/cybersecurity/">Cybersecurity</a><a href="products.html">Mobley Labs</a><a href="index.html#start" class="cta">Get Started</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="services.html">Solutions</a><a href="index.html#how-it-works">How It Works</a><a href="showroom.html">Showroom</a><a href="about.html">About</a><a href="/cybersecurity/">Cybersecurity</a><a href="products.html">Mobley Labs</a><a href="index.html#start">Get Started</a></nav></details>
+</div></header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="label-chip">CyberGuard · Email &amp; Domain Security</span>
+    <h1>Could a stranger send email pretending to be your business?</h1>
+    <p class="lede">For most small businesses, the honest answer is “probably — and you’d never know.”
+    Three public records — <strong>SPF, DKIM, and DMARC</strong> — decide whether email that claims to come
+    from your domain gets trusted, flagged, or rejected. A <strong>business email security assessment</strong>
+    reads those records the way an attacker and a mail server both do, and tells you where you stand. Our
+    <strong>DMARC and SPF configuration services</strong> then fix what’s missing, in the right order.</p>
+    <p style="margin-top:18px"><a class="btn" href="/cybersecurity/#snapshot">Get the free snapshot</a></p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">The three records, in plain language</h2>
+    <ul class="checks">
+      <li><b>SPF</b><span>A public list of the servers allowed to send email for your domain. If a message comes from somewhere not on the list, receiving servers can treat it as suspect — depending on how the record ends (a “softfail” ending is a suggestion, not an instruction).</span></li>
+      <li><b>DKIM</b><span>A cryptographic signature your mail server adds to outgoing messages, so receivers can verify the message really came from an authorized system and wasn’t altered on the way.</span></li>
+      <li><b>DMARC</b><span>The policy that ties SPF and DKIM together and tells receivers what to do when a message fails the checks: nothing (“none” — monitoring mode), quarantine it, or reject it outright. DMARC is also what gets you reports about who is sending mail as your domain.</span></li>
+    </ul>
+    <p class="lede" style="font-size:1.02rem;margin-top:14px">Here is the part that matters: a DMARC record set to
+    “none” <em>observes</em> impersonation but does not stop it. It is the correct first step — and a very
+    common place for a business to stop, without realizing the protection was never actually switched on.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">What an email security assessment looks at</h2>
+    <div class="grid">
+      <div class="card"><h3>Your public posture</h3><p>SPF presence and ending, DKIM selector evidence,
+      DMARC policy and alignment, and where your mail actually flows (your MX records). All of this is
+      public — we read the same records anyone can read.</p></div>
+      <div class="card"><h3>Your sending services</h3><p>The tools that send mail as your domain — your
+      mailbox provider, your invoicing or booking software, your marketing tool. Each one has to be inside
+      your SPF record and signing with DKIM, or legitimate mail starts failing when enforcement turns
+      up.</p></div>
+      <div class="card"><h3>Your tenant settings</h3><p>On paid tiers, evidence you supply from your email
+      tenant: admin accounts, MFA on the mailboxes that matter, and forwarding rules — the quiet settings
+      attackers change first. We never log in; you supply screenshots or exports.</p></div>
+      <div class="card"><h3>The enforcement path</h3><p>A written, ordered plan from where you are to a
+      rejecting DMARC policy — what to fix first, what to watch in the reports, and when it is safe to
+      tighten. No big-bang changes to live mail flow.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Worked example: our own domain</h2>
+    <p class="lede" style="font-size:1.04rem">We run this review on ourselves first. Here is what the public
+    records for <strong>themobleygroup.com</strong> said on December 9, 2026 — the same view our
+    <a class="inline" href="/cybersecurity/">free snapshot</a> gives any business:</p>
+    <div class="dns-facts">
+      <p style="margin-top:0"><b>Mail routing (MX):</b> <code>mx1.spacemail.com</code> and <code>mx2.spacemail.com</code> — our mail is hosted with Spacemail.</p>
+      <p><b>SPF:</b> <code>v=spf1 include:spf.spacemail.com ~all</code> — an SPF record exists and names our
+      provider, but it ends in <code>~all</code> (softfail): receiving servers are told to be suspicious of
+      unlisted senders, not to reject them.</p>
+      <p style="margin-bottom:0"><b>DMARC:</b> <code>v=DMARC1; p=none; rua=mailto:nick@themobleygroup.com</code> — a DMARC record
+      exists and collects reports, but the policy is <code>p=none</code>: monitoring mode. Failing mail is
+      observed, not stopped.</p>
+    </div>
+    <p class="lede" style="font-size:1.04rem;margin-top:14px">That is a typical small-business starting point:
+    the records exist, and the enforcement isn’t on. Nothing above is an emergency — and none of it
+    fixes itself. A CyberGuard email review turns exactly this kind of snapshot into an ordered fix list,
+    and configuration work is quoted separately, in writing, only if you want it done.</p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">What configuration services do</h2>
+    <ul class="checks">
+      <li><b>Inventory senders</b><span>Every service that sends as your domain gets listed and authorized — or deliberately removed.</span></li>
+      <li><b>Repair SPF &amp; DKIM</b><span>Records corrected, signing turned on for each legitimate sender, alignment checked.</span></li>
+      <li><b>Stage DMARC enforcement</b><span>From monitoring, to quarantine, to reject — in stages, watching the reports at each step so real mail keeps flowing.</span></li>
+      <li><b>Hand over the keys</b><span>Changes are made in your accounts, documented, and explained. You own your DNS before, during, and after.</span></li>
+    </ul>
+    <p class="lede" style="font-size:.98rem;margin-top:12px">Configuration work is remediation: it is scoped
+    and quoted separately from any assessment, and it starts only with your written authorization. An
+    assessment tells you the truth about your records; it never changes them.</p>
+  </section>
+
+  <div class="cta-box">
+    <h2 class="sec" style="margin-top:0">See your own records the way we just showed you ours</h2>
+    <p style="color:var(--ink-soft)">The free snapshot reads your domain’s public email posture and sends a
+    short written summary within 1 business day. If you’d rather talk it through, book a
+    <a class="inline" href="https://calendly.com/nicholas-mobley/mobley-group-booking-call?utm_source=themobleygroup.com&amp;utm_medium=website&amp;utm_campaign=cyberguard_launch&amp;utm_content=email_page_cta" data-conversion-event="cyberguard_consult_click">30-minute introductory consultation</a>.</p>
+    <a class="btn" href="/cybersecurity/#snapshot">Request the free snapshot</a>
+    <p class="small" style="font-size:.83rem;color:var(--mut);margin-top:12px">Business email security assessments for Las Vegas &amp; Henderson, NV · The Mobley Group</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Follow The Mobley Group</h2>
+    <p class="lede" style="font-size:1.02rem">The studio posts what it ships, as <strong>@themobleygroup</strong>: <a href="https://www.instagram.com/themobleygroup" rel="noopener" style="color:var(--teal)">Instagram</a> · <a href="https://www.threads.com/@themobleygroup" rel="noopener" style="color:var(--teal)">Threads</a> · <a href="https://www.snapchat.com/add/themobleygroup" rel="noopener" style="color:var(--teal)">Snapchat</a> · <a href="https://www.linkedin.com/company/themobleygroup" rel="noopener" style="color:var(--teal)">LinkedIn</a> · <a href="https://www.youtube.com/@themobleygroup" rel="noopener" style="color:var(--teal)">YouTube</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 The Mobley Group · Las Vegas, NV · CyberGuard is a point-in-time review service — assess, report, fix only with written authorization. · <a href="affiliate-disclosure.html" style="color:var(--teal)">Affiliate Disclosure</a> · <a href="referrals.html" style="color:var(--teal)">Referrals</a>
+<div style="margin-top:10px">CyberGuard: <a href="/cybersecurity/" style="color:var(--teal)">Cybersecurity Services</a> · <a href="email-domain-security.html" style="color:var(--teal)">Email &amp; Domain Security</a> · <a href="security-assessments.html" style="color:var(--teal)">Security Assessments</a> · <a href="ai-fraud-protection.html" style="color:var(--teal)">AI Fraud Protection</a> · <a href="small-business-security.html" style="color:var(--teal)">Small Business Security</a> · <a href="it-manager.html" style="color:var(--teal)">IT &amp; AI Safety Checkup</a></div>
+<div style="margin-top:10px">Follow <strong>@themobleygroup</strong>: <a href="https://www.instagram.com/themobleygroup" rel="noopener" style="color:var(--teal)">Instagram</a> · <a href="https://www.threads.com/@themobleygroup" rel="noopener" style="color:var(--teal)">Threads</a> · <a href="https://www.snapchat.com/add/themobleygroup" rel="noopener" style="color:var(--teal)">Snapchat</a> · <a href="https://www.linkedin.com/company/themobleygroup" rel="noopener" style="color:var(--teal)">LinkedIn</a> · <a href="https://www.youtube.com/@themobleygroup" rel="noopener" style="color:var(--teal)">YouTube</a></div></div></footer>
+</body>
+</html>

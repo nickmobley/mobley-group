@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Fraud &amp; Impersonation Protection for Small Businesses | The Mobley Group</title>
+<meta name="description" content="AI voice cloning, fake payment-change emails, and impersonation scams aimed at small businesses — and the practical defenses: verification callbacks, a code word for money moves, two-person payout rules, DMARC enforcement, and MFA. A CyberGuard guide from The Mobley Group.">
+<link rel="icon" type="image/png" href="assets/logo-monogram.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAFAF7;--ink:#0F172A;--ink-soft:#2A3242;--mut:#5C6572;--teal:#17585E;--rule:#DCDCD2;--panel:#FFFFFF}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.65 "Inter",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+h1{font:800 clamp(2rem,4.6vw,3.2rem)/1.08 "Archivo",sans-serif;letter-spacing:-.015em;margin:18px 0 14px}
+h2.sec{font:800 clamp(1.5rem,3vw,2.1rem)/1.15 "Archivo",sans-serif;margin:14px 0 12px;letter-spacing:-.01em}
+p.lede{font-size:1.13rem;color:var(--ink-soft);max-width:44em}
+section.block{margin-top:clamp(44px,6vw,68px)}
+.label-chip{display:inline-flex;align-items:center;gap:8px;font:800 11px "Archivo",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:6px 13px;background:#fff}
+.label-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.site-head{border-bottom:1px solid var(--rule);background:var(--paper)}
+.masthead{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:12px}
+.word{font:800 1.15rem "Archivo",sans-serif;color:var(--ink);text-decoration:none}
+.word small{display:block;font:600 .68rem "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+nav.main-nav a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.95rem;margin-left:20px}
+nav.main-nav a:hover{color:var(--teal)}
+.hero{padding:clamp(36px,5vw,60px) 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:22px 24px}
+.card h3{font:800 1.05rem "Archivo",sans-serif;margin:0 0 6px}
+.card p,.card li{color:var(--ink-soft);font-size:.98rem}
+.card ul{padding-left:20px;margin:8px 0}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:13px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:210px 1fr;gap:14px}
+.checks li:first-child{border-top:none}
+.checks b{font:700 .95rem "Archivo",sans-serif}
+.checks span{color:var(--ink-soft);font-size:.97rem}
+.price-panel{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--teal);border-radius:6px;padding:clamp(22px,3.5vw,34px)}
+.price-panel .amt{font:800 2rem "Archivo",sans-serif;color:var(--teal)}
+.price-panel .small{font-size:.85rem;color:var(--mut)}
+.cta-box{padding:clamp(26px,4vw,40px);border:1px solid var(--rule);border-radius:6px;background:var(--panel);margin:clamp(44px,6vw,68px) 0 70px}
+.btn{display:inline-block;background:var(--teal);color:#fff;font:700 .95rem "Inter",sans-serif;text-decoration:none;padding:12px 22px;border-radius:5px;border:none;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+.split ul{padding-left:21px}.split p,.split li{color:var(--ink-soft)}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--mut);font-size:.88rem}
+@media(max-width:820px){.grid,.split{grid-template-columns:1fr}.checks li{grid-template-columns:1fr;gap:2px}}
+.site-head{position:relative;z-index:70;background:var(--paper)}
+.main-nav{display:flex;align-items:center;gap:14px}
+nav.main-nav a{margin-left:0;font-size:13.5px}
+nav.main-nav a.cta{background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px}
+.mobile-menu{display:none;position:relative}
+.mobile-menu summary{list-style:none;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:10px 16px;font-weight:700}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu summary:after{content:" ☰"}
+.mobile-menu[open] summary:after{content:" ✕"}
+.mobile-menu nav{position:absolute;top:calc(100% + 10px);right:0;background:#fff;min-width:min(290px,calc(100vw - 40px));display:grid;border:1px solid var(--rule);border-radius:10px;padding:10px;box-shadow:0 15px 35px #0002}
+.mobile-menu nav a{padding:11px;color:var(--ink);text-decoration:none;font-size:16px;border-radius:5px}
+.mobile-menu nav a:focus-visible,.mobile-menu nav a:hover{background:#E8EFED}
+.mobile-menu nav a:last-child{background:var(--ink);color:#fff;text-align:center}
+@media(max-width:1100px){.main-nav{display:none!important}.mobile-menu{display:block}}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+table.scope{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--rule)}
+table.scope th,table.scope td{padding:12px 14px;border-top:1px solid var(--rule);text-align:left;font-size:.95rem;vertical-align:top}
+table.scope thead th{border-top:none;background:#F1EFE7;font:700 .9rem "Archivo",sans-serif}
+table.scope td{color:var(--ink-soft)}
+table.scope td b{color:var(--ink)}
+.dns-facts{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--teal);border-radius:6px;padding:20px 24px;font-size:.97rem;color:var(--ink-soft)}
+.dns-facts code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#F1EFE7;padding:1px 5px;border-radius:4px;color:var(--ink)}
+a.inline{color:var(--teal);font-weight:600}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"CyberGuard — AI Fraud & Impersonation Protection","serviceType":"AI fraud and impersonation protection guidance for small businesses","description":"Education and assessment support for small businesses facing AI impersonation fraud: cloned-voice calls, payment-change email fraud, video-call impersonation, and AI-written phishing — and the verification habits, payment rules, DMARC enforcement, and MFA that defend against them.","provider":{"@type":"ProfessionalService","name":"The Mobley Group","url":"https://themobleygroup.com/"},"url":"https://themobleygroup.com/ai-fraud-protection.html","areaServed":"Las Vegas, Henderson, and North Las Vegas, Nevada"}</script>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://themobleygroup.com/assets/og-image.png">
+<meta name="twitter:title" content="AI Fraud &amp; Impersonation Protection for Small Businesses | The Mobley Group">
+<meta name="twitter:description" content="AI voice cloning, fake payment-change emails, and impersonation scams aimed at small businesses — and the practical defenses: verification callbacks, a code word for money moves, two-person payout rules, DMARC enforcement, and MFA. A CyberGuard guide from The Mobley Group.">
+<link rel="canonical" href="https://themobleygroup.com/ai-fraud-protection.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Fraud &amp; Impersonation Protection for Small Businesses | The Mobley Group">
+<meta property="og:description" content="AI voice cloning, fake payment-change emails, and impersonation scams aimed at small businesses — and the practical defenses: verification callbacks, a code word for money moves, two-person payout rules, DMARC enforcement, and MFA. A CyberGuard guide from The Mobley Group.">
+<meta property="og:url" content="https://themobleygroup.com/ai-fraud-protection.html">
+<meta property="og:image" content="https://themobleygroup.com/assets/og-image.png">
+<!-- analytics: owner decision pending — GA4 gtag.js snippet goes here once the property exists and the measurement ID is issued (see tracking-and-verification-checklist.md). No tracking ID exists yet; nothing is faked. -->
+<!-- search verification: Google Search Console and Bing Webmaster meta tags go here at publish time (see tracking-and-verification-checklist.md). -->
+</head>
+<body>
+<header class="site-head"><div class="wrap masthead">
+  <a class="word" href="index.html">The Mobley Group<small>Systems · Automation · Web</small></a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="services.html">Solutions</a><a href="index.html#how-it-works">How It Works</a><a href="showroom.html">Showroom</a><a href="about.html">About</a><a href="/cybersecurity/">Cybersecurity</a><a href="products.html">Mobley Labs</a><a href="index.html#start" class="cta">Get Started</a></nav><details class="mobile-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="services.html">Solutions</a><a href="index.html#how-it-works">How It Works</a><a href="showroom.html">Showroom</a><a href="about.html">About</a><a href="/cybersecurity/">Cybersecurity</a><a href="products.html">Mobley Labs</a><a href="index.html#start">Get Started</a></nav></details>
+</div></header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="label-chip">CyberGuard · AI Fraud Protection</span>
+    <h1>The call from “the owner” might not be the owner anymore.</h1>
+    <p class="lede">AI tools can now clone a voice from a short recording, write a flawless email in your
+    bookkeeper’s style, and put a familiar face on a video call. For a small business, the target is rarely
+    your technology — it’s your <strong>trust</strong>: a payment sent to a new account, a bank detail
+    changed, a “quick favor” approved. <strong>AI fraud and impersonation protection</strong> is mostly not
+    software. It is a small set of verification habits and payment rules that hold even when the voice
+    sounds exactly right.</p>
+    <p><strong>Scope note:</strong> this page is written for businesses protecting their payments, payroll and reputation. Protection for individuals and families against impersonation scams is a separate service in development (Aegis) and is not part of CyberGuard.</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">The schemes, plainly</h2>
+    <ul class="checks">
+      <li><b>The cloned-voice call</b><span>“It’s me — I’m in a meeting, just pay this invoice, don’t call me back.” The voice is synthesized from public audio: a podcast clip, a social video, a voicemail greeting. The urgency is the tell, and it is deliberate.</span></li>
+      <li><b>The payment-change email</b><span>A message that looks like it came from a vendor — or from you — announcing new bank details. AI makes the wording perfect and the timing plausible, because it can be drafted from real threads after a mailbox is compromised.</span></li>
+      <li><b>The video-call impersonation</b><span>A familiar face joins a call and asks finance to move money. The face and voice are generated; the request is the same old one: move money, keep it quiet, move fast.</span></li>
+      <li><b>The polished phishing email</b><span>No typos, no broken English, written in your company’s voice — because it was drafted by a model that read your public pages. The old “spot the bad grammar” advice is retired.</span></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">The defenses that actually work</h2>
+    <div class="grid">
+      <div class="card"><h3>Verify on a number you already have</h3><p>Any request to move money, change
+      bank details, or share credentials gets verified by calling a number already in your records —
+      never a number supplied in the suspicious message itself. The request being “urgent” changes
+      nothing.</p></div>
+      <div class="card"><h3>A family-word for money</h3><p>Pick a code word known only inside the business.
+      A voice or video request to move money without the word doesn’t get actioned — even if it looks and
+      sounds perfect. Cheap, slightly awkward, extremely effective.</p></div>
+      <div class="card"><h3>Two-person rule for payout changes</h3><p>No single person can both request
+      and approve a change to where money goes. Bank-detail changes wait a set period and get a second
+      pair of eyes. Most impersonation fraud needs one rushed person; deny it one.</p></div>
+      <div class="card"><h3>Make impersonation harder to send</h3><p>A DMARC policy at enforcement
+      (<code style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#F1EFE7;padding:1px 5px;border-radius:4px">p=reject</code>) stops exact-domain spoofing of your email — one less costume for the
+      fraudster. See <a class="inline" href="email-domain-security.html">email &amp; domain security</a>.</p></div>
+      <div class="card"><h3>MFA on the money accounts</h3><p>Email, banking, payroll, and accounting
+      accounts get multi-factor authentication first — a compromised mailbox is where convincing fraud
+      threads are born.</p></div>
+      <div class="card"><h3>Say it out loud, in advance</h3><p>Staff can only follow a rule they’ve heard
+      before the pressure is on. Tell the team the schemes exist, that verification is always allowed, and
+      that slowing down a payment is never punished.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Where CyberGuard fits</h2>
+    <p class="lede" style="font-size:1.04rem">A <a class="inline" href="security-assessments.html">CyberGuard
+    assessment</a> examines the surfaces these schemes depend on: your email authentication posture, MFA on
+    privileged and money-moving accounts, who can change payout details, and whether access reviews would
+    catch a stale login. Recurring monitoring then re-checks the agreed asset list monthly, so a setting
+    that quietly drifts back gets noticed. What we don’t sell is a magic filter: no product — ours or
+    anyone’s — makes impersonation impossible. Rules and habits are the defense; the assessment makes
+    sure the technical side isn’t working against them.</p>
+  </section>
+
+  <div class="cta-box">
+    <h2 class="sec" style="margin-top:0">Start with what a stranger can already see</h2>
+    <p style="color:var(--ink-soft)">The free snapshot shows your domain’s public email posture — the
+    starting point for impersonation — within 1 business day. Or book a
+    <a class="inline" href="https://calendly.com/nicholas-mobley/mobley-group-booking-call?utm_source=themobleygroup.com&amp;utm_medium=website&amp;utm_campaign=cyberguard_launch&amp;utm_content=fraud_page_cta" data-conversion-event="cyberguard_consult_click">30-minute introductory consultation</a>.</p>
+    <a class="btn" href="/cybersecurity/#snapshot">Request the free snapshot</a>
+    <p class="small" style="font-size:.83rem;color:var(--mut);margin-top:12px">AI fraud &amp; impersonation protection guidance for Las Vegas &amp; Henderson small businesses · The Mobley Group</p>
+  </div>
+
+  <section class="block">
+    <h2 class="sec">Follow The Mobley Group</h2>
+    <p class="lede" style="font-size:1.02rem">The studio posts what it ships, as <strong>@themobleygroup</strong>: <a href="https://www.instagram.com/themobleygroup" rel="noopener" style="color:var(--teal)">Instagram</a> · <a href="https://www.threads.com/@themobleygroup" rel="noopener" style="color:var(--teal)">Threads</a> · <a href="https://www.snapchat.com/add/themobleygroup" rel="noopener" style="color:var(--teal)">Snapchat</a> · <a href="https://www.linkedin.com/company/themobleygroup" rel="noopener" style="color:var(--teal)">LinkedIn</a> · <a href="https://www.youtube.com/@themobleygroup" rel="noopener" style="color:var(--teal)">YouTube</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 The Mobley Group · Las Vegas, NV · CyberGuard is a point-in-time review service — assess, report, fix only with written authorization. · <a href="affiliate-disclosure.html" style="color:var(--teal)">Affiliate Disclosure</a> · <a href="referrals.html" style="color:var(--teal)">Referrals</a>
+<div style="margin-top:10px">CyberGuard: <a href="/cybersecurity/" style="color:var(--teal)">Cybersecurity Services</a> · <a href="email-domain-security.html" style="color:var(--teal)">Email &amp; Domain Security</a> · <a href="security-assessments.html" style="color:var(--teal)">Security Assessments</a> · <a href="ai-fraud-protection.html" style="color:var(--teal)">AI Fraud Protection</a> · <a href="small-business-security.html" style="color:var(--teal)">Small Business Security</a> · <a href="it-manager.html" style="color:var(--teal)">IT &amp; AI Safety Checkup</a></div>
+<div style="margin-top:10px">Follow <strong>@themobleygroup</strong>: <a href="https://www.instagram.com/themobleygroup" rel="noopener" style="color:var(--teal)">Instagram</a> · <a href="https://www.threads.com/@themobleygroup" rel="noopener" style="color:var(--teal)">Threads</a> · <a href="https://www.snapchat.com/add/themobleygroup" rel="noopener" style="color:var(--teal)">Snapchat</a> · <a href="https://www.linkedin.com/company/themobleygroup" rel="noopener" style="color:var(--teal)">LinkedIn</a> · <a href="https://www.youtube.com/@themobleygroup" rel="noopener" style="color:var(--teal)">YouTube</a></div></div></footer>
+</body>
+</html>
