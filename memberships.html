@@ -71,22 +71,22 @@
 <main id="main" class="wrap">
   <section class="membership-hero" aria-labelledby="membership-title">
     <p class="eyebrow">IT memberships · Founding member pilot</p>
-    <h1 id="membership-title">Your technology. <span>Our responsibility.</span></h1>
+    <h1 id="membership-title">Your ongoing <span>technology partner.</span></h1>
     <p class="lede">A trusted person to call when technology gets in the way. Defined remote support for households and small businesses, clear limits, and a human-reviewed onboarding process.</p>
   </section>
   <section class="member-grid" aria-label="Founding membership plans">
     <article class="member-card business">
       <p class="eyebrow">For small businesses</p>
       <h2>TMG Business</h2>
-      <p class="tagline">Your outsourced IT support partner.</p>
+      <p class="tagline">Defined remote IT support for your business.</p>
       <p class="member-price">$399 <small>/ month</small></p>
-      <p class="rate-note">Base for one office and up to 3 registered endpoints. Additional eligible endpoints: $85/month each, up to 8 total in the pilot.</p>
+      <p class="rate-note">Base for one office and up to 3 eligible registered endpoints. Additional endpoints: $85/month each, up to 8 total in the pilot.<br><strong>$350 one-time onboarding</strong> for up to 2 hours of initial assessment and baseline documentation; additional remediation is separately quoted.</p>
       <ul>
         <li>90 minutes of shared remote helpdesk time per month</li>
         <li>30 minutes of scheduled remote maintenance review per month</li>
         <li>15 extra minutes each of helpdesk and maintenance per additional endpoint</li>
         <li>Workstation, email, printer and basic connectivity assistance</li>
-        <li>Target initial response within 4 business hours</li>
+        <li>Target first human acknowledgment within 4 business hours (not restoration)</li>
         <li>Priority access to separately quoted projects</li>
       </ul>
       <a href="#apply" class="btn btn-solid choose-plan" data-plan="business">Request a business invitation</a>
@@ -94,15 +94,14 @@
     <article class="member-card">
       <p class="eyebrow">For your household</p>
       <h2>TMG Home</h2>
-      <p class="tagline">Your personal technology concierge.</p>
+      <p class="tagline">Scheduled remote help for your household.</p>
       <p class="member-price">$149 <small>/ quarter</small></p>
-      <p class="rate-note">One household, up to 5 eligible registered devices.</p>
+      <p class="rate-note">One household, up to 3 eligible registered personal computers.</p>
       <ul>
-        <li>60 minutes of remote assistance per quarter</li>
-        <li>One 15-minute remote technology health review per quarter</li>
-        <li>Everyday computer, phone, tablet, email and home Wi-Fi questions</li>
-        <li>Buying and setup guidance within the support allowance</li>
-        <li>Target initial response by the next business day</li>
+        <li>60 minutes total per quarter across scheduled remote assistance, technology health review, and purchasing advice</li>
+        <li>Everyday personal computer, email, and basic connectivity questions</li>
+        <li>Scheduled remote appointments during business hours</li>
+        <li>Target first human acknowledgment by the next business day (not restoration)</li>
         <li>Access to separately quoted on-site assistance</li>
       </ul>
       <a href="#apply" class="btn choose-plan" data-plan="home">Request a home invitation</a>
@@ -114,18 +113,27 @@
       <div class="member-card">
         <h3>Clear hours, clear limits</h3>
         <p>Monday–Friday, 9 AM–5 PM Pacific, excluding holidays. Response targets refer to the first human acknowledgment, not resolution. Remote assistance is scheduled, consent-based, and measured in 15-minute increments. Unused allowances expire at the end of the billing period.</p>
-        <p>With your approval, extra remote time is $120/hour for Home or $150/hour for Business. Initial business setup, on-site work, and larger projects are quoted separately.</p>
+        <p>With your approval, extra remote time is $120/hour for Home or $150/hour for Business. Business onboarding is a separate $350 one-time assessment for up to 2 hours. Remediation, on-site work, and larger projects require a separate written quote.</p>
       </div>
       <div class="member-card">
         <h3>Not included</h3>
-        <p>Hardware, parts, licenses, third-party charges, emergency or after-hours service, data recovery, complex installations, major migrations, and continuous monitoring are outside these memberships. Business servers, managed cybersecurity, backup administration, and compliance certifications are separately scoped.</p>
+        <p>Hardware, parts, licenses, third-party charges, emergency or after-hours service, data recovery, complex installations, major migrations, and continuous monitoring are outside these memberships. Home memberships exclude employer-managed computers, smart-home installations, and new-device setups. Business servers, managed cybersecurity, backup administration, and compliance certifications are separately scoped. Security, backup, and restoration outcomes are not guaranteed.</p>
         <p>For a broader security review, see our separate <a href="it-manager.html">IT &amp; AI Safety Checkup</a> or <a href="cybersecurity/">CyberGuard</a> services.</p>
       </div>
+    </div>
+    <div class="member-card" style="margin-top:20px">
+      <h3>Included vs. separately quoted</h3>
+      <ul style="margin:0;padding-left:22px">
+        <li>Printer troubleshooting or purchasing advice within your allowance; installation, hardware, and on-site setup quoted separately.</li>
+        <li>Basic connectivity diagnosis remotely; network redesign, cabling, or a site visit quoted separately.</li>
+        <li>Business onboarding assessment and baseline documentation within the two-hour onboarding limit; migration and inherited cleanup quoted separately.</li>
+      </ul>
+      <p style="margin-bottom:0">If TMG Marketplace offers equipment we recommend, we'll disclose our financial interest and offer a neutral purchasing alternative.</p>
     </div>
   </section>
   <section class="membership-block membership-bottom" id="apply" aria-labelledby="apply-heading">
     <h2 id="apply-heading" class="r-head">Request a founding membership</h2>
-    <p class="r-body">We're starting with a limited founding cohort of 10 households and 3 businesses. Memberships and the 12-month founding-rate commitment begin only after eligibility, scope, signed service terms, and payment arrangements are agreed. You won't be charged for requesting an invitation.</p>
+    <p class="r-body">We're opening a limited founding cohort of 3 businesses and 10 households in stages, subject to available capacity. Memberships and the 12-month founding-rate commitment begin only after eligibility, scope, signed service terms, renewal and cancellation terms, and payment arrangements are agreed. You won't be charged for requesting an invitation.</p>
     <div class="panel">
       <form id="membership-form" class="member-form" autocomplete="off">
         <div class="fields">
@@ -135,7 +143,7 @@
               <option value="home">TMG Home</option>
             </select>
           </label>
-          <label>Approximate number of devices
+          <label>Approximate number of eligible devices
             <select id="devices" name="devices" required></select>
           </label>
         </div>
@@ -213,14 +221,15 @@
   let prepared="";
   const selectedPlan=()=>plan.value==="home"?"TMG Home":"TMG Business";
   const estimatedRate=()=>devices.value==="custom"?"Custom scope — price confirmed in writing":plan.value==="home"?"$149 / quarter":"$"+(399+85*Math.max(0,Number(devices.value)-3))+" / month";
+  const onboarding=()=>plan.value==="business"?"$350 one-time initial onboarding (up to 2 hours; additional remediation separately quoted)":"None";
   function invalidate() { result.hidden=true; prepared=""; body.textContent=""; open.href="mailto:info@themobleygroup.com"; copyStatus.textContent=""; }
-  function refreshRate() { estimate.textContent="Estimated membership rate: "+estimatedRate(); invalidate(); }
+  function refreshRate() { estimate.textContent="Estimated membership rate: "+estimatedRate()+(plan.value==="business"?" · "+onboarding():""); invalidate(); }
   function refreshPlan() {
-    const home=plan.value==="home", max=home?5:8;
+    const home=plan.value==="home", max=home?3:8;
     devices.replaceChildren();
     for (let i=1;i<=max;i++) devices.add(new Option(String(i),String(i)));
     devices.add(new Option("More than "+max+" — custom scope","custom"));
-    devices.value=home?"3":"3";
+    devices.value="3";
     companyField.hidden=home;
     company.disabled=home;
     company.required=!home;
@@ -247,6 +256,7 @@
       ...(company.disabled?[]:["Business: "+company.value.trim()]),
       "Approximate devices: "+(devices.value==="custom"?"Above the pilot limit; request custom scope":devices.value),
       "Estimated rate: "+estimatedRate(),
+      ...(plan.value==="business"?["Separate onboarding: "+onboarding()]:[]),
       "Support needs: "+(document.getElementById("needs").value.trim()||"To discuss"),
       "I am requesting a reply, not enrolling or authorizing a charge."
     ].join("\n");
@@ -259,6 +269,10 @@
     try{await navigator.clipboard.writeText(prepared);copyStatus.textContent="Application copied. Paste it into an email to info@themobleygroup.com and send.";}
     catch{copyStatus.textContent="Select and copy the application text above, then paste it into your email.";}
   });
+  if(typeof location!=="undefined" && typeof URLSearchParams!=="undefined"){
+    const requested=new URLSearchParams(location.search).get("plan");
+    if(requested==="home" || requested==="business")plan.value=requested;
+  }
   refreshPlan();
 })();
 </script>

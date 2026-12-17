@@ -257,6 +257,19 @@ footer{border-top:1px solid var(--ink);padding-top:clamp(44px,6vw,72px);max-widt
 .home-v2 .btn{padding:13px 24px;font-size:15px;display:inline-flex;align-items:center;gap:18px;justify-content:center;min-height:48px}
 .home-v2 .btn-secondary{border-color:#b7c1c3;background:transparent}
 .home-v2 .hero-footnote{font-size:13px;color:var(--mut);margin:20px 0 0}
+/* Membership-first homepage: pricing cards in the primary hero. */
+.home-v2 .hero-memberships{display:grid;gap:12px;min-width:0;background:#EEF3EF;border:1px solid #D4DFD7;border-radius:16px;padding:clamp(20px,2.5vw,32px)}
+.home-v2 .hero-memberships h2{font:800 clamp(1.25rem,2vw,1.55rem)/1.2 "Archivo",sans-serif;margin:0 0 4px}
+.home-v2 .hero-member-card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px;min-width:0}
+.home-v2 .hero-member-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.home-v2 .hero-member-top h3{font:800 1.1rem/1.2 "Archivo",sans-serif;margin:0}
+.home-v2 .hero-member-price{font:800 clamp(1.5rem,2.9vw,2rem)/1.1 "Archivo",sans-serif;letter-spacing:-.035em;margin:0}
+.home-v2 .hero-member-price span{font:500 .78rem/1.2 "Inter",sans-serif;letter-spacing:0;color:var(--mut)}
+.home-v2 .hero-member-card>p{font-size:.93rem;line-height:1.5;color:var(--ink-soft);margin:11px 0 14px}
+.home-v2 .hero-member-card .btn{font-size:.88rem;padding:10px 14px;min-height:44px}
+.home-v2 .hero-member-note{font-size:.8rem;line-height:1.45;color:var(--mut);margin:0}
+.home-v2 .hero-member-note a{color:var(--teal);font-weight:600}
+@media(max-width:520px){.home-v2 .hero-member-card .btn{width:100%;justify-content:center;text-align:center}.home-v2 .hero-memberships{padding:16px}}
 .home-v2 .journey-art{background:#0F2630;color:#F7F8F3;border-radius:16px;padding:clamp(20px,2.8vw,32px);box-shadow:0 22px 70px rgba(12,36,43,.13)}
 .home-v2 .journey-top{display:flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700;margin-bottom:28px}
 .home-v2 .live-dot{width:9px;height:9px;background:#E8A33D;border-radius:50%}

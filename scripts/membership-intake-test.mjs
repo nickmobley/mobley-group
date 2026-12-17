@@ -36,6 +36,7 @@ const bill=()=>el('estimate').textContent;
 const submit=()=>el('membership-form').emit('submit');
 const generated=()=>new URL(el('open-email').href);
 ck(bill().includes('$399 / month'),'Base business price');
+ck(bill().includes('$350 one-time initial onboarding'),'Business onboarding separately disclosed in estimate');
 ck(el('devices').options.length===9,'Eight endpoints plus custom choice');
 el('devices').value='8';el('devices').emit('change');
 ck(bill().includes('$824 / month'),'Eight endpoint estimate includes five add-ons');
@@ -54,6 +55,7 @@ ck(generated().protocol==='mailto:'&&generated().pathname==='info@themobleygroup
 ck(generated().searchParams.get('subject').includes('TMG Business'),'Business subject');
 let content=generated().searchParams.get('body');
 ck(content.includes('$484 / month'),'Four endpoint rate is $484');
+ck(content.includes('Separate onboarding: $350 one-time initial onboarding'),'Business inquiry discloses onboarding without authorizing payment');
 ck(content.includes('Example & Co')&&content.includes('Printer help? & line break\nEmail support'),'URI correctly preserves special characters and line breaks');
 ck(content.includes('not enrolling or authorizing a charge'),'No payment authorization language');
 await el('copy-email').events.click[0]();
@@ -62,13 +64,37 @@ home.emit('click');
 ck(el('application-result').hidden&&el('application-body').textContent==='','Changing plan invalidates stale draft');
 ck(el('company').disabled&&!el('company').required&&el('company-field').hidden,'Home excludes company data');
 ck(bill().includes('$149 / quarter'),'Quarterly home price');
-ck(el('devices').options.length===6,'Five household devices plus custom choice');
-el('devices').value='5';el('devices').emit('change');submit();
+ck(el('devices').options.length===4,'Three personal computers plus custom choice');
+ck(!bill().includes('$350'),'Home estimate excludes business onboarding');
+el('devices').value='custom';el('devices').emit('change');
+ck(bill().includes('Custom scope'),'Home above cap requires custom scope');
+el('devices').value='3';el('devices').emit('change');submit();
 content=generated().searchParams.get('body');
 ck(generated().searchParams.get('subject').includes('TMG Home')&&content.includes('$149 / quarter'),'Home draft matches plan');
 ck(!content.includes('Example & Co'),'No business details in home application');
+ck(!content.includes('$350'),'Home application excludes business onboarding');
 el('membership-form').emit('input');ck(el('application-result').hidden,'Editing invalidates prepared email');
 ck(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage)\b/.test(script),'No browser network submission or persistent storage');
 ck(html.includes('id="consent" type="checkbox" required'),'Consent uses a native required checkbox');
 ck(html.includes('You won\'t be charged for requesting an invitation.'),'Pre-payment invitation notice is explicit');
-console.log('PASS: '+checks+' synthetic intake checks; rendered browser QA not asserted.');
+const homepage=readFileSync('index.html','utf8');
+ck(homepage.indexOf('id="memberships"')<homepage.indexOf('id="solutions"'),'Membership offers appear ahead of other solution categories');
+ck(homepage.includes('memberships.html?plan=home#apply')&&homepage.includes('memberships.html?plan=business#apply'),'Homepage links directly into each inquiry plan');
+ck(html.includes('60 minutes total per quarter')&&html.includes('up to 3 eligible registered personal computers'),'Home tightened terms visible');
+ck(html.includes('$350 one-time onboarding')&&html.includes('first human acknowledgment'),'Business fee and response definition visible');
+const bootWithQuery=(search)=>{
+  el('plan').value='business';
+  vm.runInNewContext(script,{
+    document:{getElementById:el,querySelectorAll:()=>[business,home]},
+    location:{search}, URLSearchParams,
+    navigator:{clipboard:{writeText:async()=>{}}},
+    Option:class {constructor(text,value){this.text=text;this.value=value;}}
+  });
+};
+bootWithQuery('?plan=home');
+ck(el('plan').value==='home'&&el('company').disabled&&el('devices').options.length===4,'Home deep link preselects correct plan and cap');
+bootWithQuery('?plan=business');
+ck(el('plan').value==='business'&&!el('company').disabled&&el('devices').options.length===9,'Business deep link preselects business');
+bootWithQuery('?plan=arbitrary');
+ck(el('plan').value==='business','Unrecognized query cannot select unapproved plan');
+console.log('PASS: '+checks+' synthetic intake and homepage checks; rendered browser QA not asserted.');
