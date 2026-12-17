@@ -21,3 +21,6 @@ jobs:
           node-version: '22'
       - name: Verify site structure and internal destinations
         run: node scripts/site-quality.mjs
+
+      - name: Verify synthetic membership intake
+        run: node scripts/membership-intake-test.mjs

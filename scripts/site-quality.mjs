@@ -3,7 +3,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 const root=process.cwd();
-const pages=['index.html','services.html','catalog.html','products.html','showroom.html','about.html','las-vegas.html','small-business-missed-call-guide.html','ai-voice-receptionist.html','missed-call-recovery.html','website-builds.html','workflow-automation.html'];
+const pages=['memberships.html','index.html','services.html','catalog.html','products.html','showroom.html','about.html','las-vegas.html','small-business-missed-call-guide.html','ai-voice-receptionist.html','missed-call-recovery.html','website-builds.html','workflow-automation.html'];
 const findings=[];
 const err=(p,m)=>findings.push(p+': '+m);
 const matches=(s,r)=>[...s.matchAll(r)];
